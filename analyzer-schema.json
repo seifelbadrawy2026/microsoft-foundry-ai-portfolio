@@ -1,0 +1,73 @@
+{
+  "baseAnalyzerId": "prebuilt-video",
+  "config": {
+    "locales": [],
+    "returnDetails": false,
+    "disableContentFiltering": true,
+    "disableFaceBlurring": false,
+    "enableSegment": false,
+    "omitContent": false,
+    "_isHidden": false,
+    "_isEmbeddingModelRequired": false,
+    "_isRunnableAsIs": true
+  },
+  "fieldSchema": {
+    "fields": {
+      "BusinessName": {
+        "type": "string",
+        "method": "generate",
+        "description": "Name of the business being interviewed"
+      },
+      "SpeakerName": {
+        "type": "string",
+        "method": "generate",
+        "description": "Name of the business being interviewed"
+      },
+      "SpeakerCredentials": {
+        "type": "string",
+        "method": "generate",
+        "description": "Determine Professional qualifications and credentials. Do not include interviewer. 300 character limit. "
+      },
+      "MarketingChallenges": {
+        "type": "string",
+        "method": "generate",
+        "description": "Marketing challenges before hiring the agency. 300 character limit"
+      },
+      "PatientGrowth": {
+        "type": "string",
+        "method": "generate",
+        "description": "Reported changes in patient acquisition. 100 character limit"
+      },
+      "MarketingExpenses": {
+        "type": "string",
+        "method": "generate",
+        "description": "Reported changes in marketing costs. Do not invent numbers, report \"none\" if you can't determine value. "
+      },
+      "FinancialImpact": {
+        "type": "string",
+        "method": "generate",
+        "description": "Reported changes in marketing costs. Do not invent numbers, report \"none\" if you can't determine value.  300 character limit. "
+      },
+      "TestimonialSummary": {
+        "type": "string",
+        "method": "generate",
+        "description": "Explicitly stated numbers, percentages and financial figures. Do not invent numbers, report \"none\" if you can't determine value. 400 character limit."
+      },
+      "Keyquotes": {
+        "type": "string",
+        "method": "generate",
+        "description": "Explicitly stated numbers, percentages and financial figures. 500 character limit. "
+      },
+      "InterviewerRating": {
+        "type": "string",
+        "method": "generate",
+        "description": "How good was the interviewer in terms of eloquence. Rate from 1 to 10. "
+      }
+    },
+    "definitions": {}
+  },
+  "warnings": [],
+  "status": "undefined",
+  "templateId": "prebuilt-videoSegment",
+  "processingLocation": "geography"
+}
