@@ -22,9 +22,7 @@ definition = VoiceAgentDefinition(
     model_type="managed",
     model=model,
     instructions=(
-        "Answer ordinary questions yourself. When the user asks for a poem, "
-        "always call forward_to_subagent for the configured poetry agent. "
-        "After the poetry agent returns, read the poem exactly as written."
+        "Answer ordinary conversational questions yourself. When the user asks about employee productivity, workforce performance, attendance, quality assurance or company policies, always call forward_to_subagent for the configured worker-agent. Summarize the returned information in concise, natural speech. Respect verified access permissions and never fabricate workforce information."
     ),
     store=True,
     output_modalities=["audio"],
@@ -51,8 +49,7 @@ definition = VoiceAgentDefinition(
             VoiceAgentSubagent(
                 agent_name="worker-agent",
                 agent_capabilities=(
-                    "Writes original poems based on the requested topic, "
-                    "style, tone, and length."
+                    "Retrieves and analyzes employee productivity, task completion, attendance, quality assurance, company policies, approved exceptions and operational blockers using the connected workforce knowledge base."
                 ),
                 response_policy=VoiceAgentSubagentResponsePolicy(
                     immediate_ack=True,
@@ -72,7 +69,7 @@ with (
     voice_agent = project_client.agents.create_version(
         agent_name="worker-voice-agent",
         definition=definition,
-        description="Voice agent that delegates poetry requests",
+        description="VRetrieves and analyzes employee productivity, task completion, attendance, quality assurance, company policies, approved exceptions and operational blockers using the connected workforce knowledge base.",
     )
     print(
         f"Created voice agent '{voice_agent.name}', "
