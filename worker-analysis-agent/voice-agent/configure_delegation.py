@@ -22,7 +22,7 @@ definition = VoiceAgentDefinition(
     model_type="managed",
     model=model,
     instructions=(
-        "Answer ordinary conversational questions yourself. When the user asks about employee productivity, workforce performance, attendance, quality assurance or company policies, always call forward_to_subagent for the configured worker-agent. Summarize the returned information in concise, natural speech. Respect verified access permissions and never fabricate workforce information."
+        "Handle ordinary conversational questions directly. Always call forward_to_subagent for the configured worker-agent when the user asks about information that may exist in the connected knowledge base, including employees, individuals, businesses, company policies, productivity and supplementary documents. Provide concise, natural spoken answers based on the returned information. Respect verified access permissions, distinguish documented claims from verified facts, and never fabricate information."
     ),
     store=True,
     output_modalities=["audio"],
@@ -49,7 +49,7 @@ definition = VoiceAgentDefinition(
             VoiceAgentSubagent(
                 agent_name="worker-agent",
                 agent_capabilities=(
-                    "Retrieves and analyzes employee productivity, task completion, attendance, quality assurance, company policies, approved exceptions and operational blockers using the connected workforce knowledge base."
+                    "Searches and analyzes all authorized information available in the connected knowledge base, including workforce records, employee productivity, company policies, business information, individual profiles and supplementary documents."
                 ),
                 response_policy=VoiceAgentSubagentResponsePolicy(
                     immediate_ack=True,
@@ -69,7 +69,7 @@ with (
     voice_agent = project_client.agents.create_version(
         agent_name="worker-voice-agent",
         definition=definition,
-        description="VRetrieves and analyzes employee productivity, task completion, attendance, quality assurance, company policies, approved exceptions and operational blockers using the connected workforce knowledge base.",
+        description="Conversational voice agent with delegated enterprise knowledge retrieval.",
     )
     print(
         f"Created voice agent '{voice_agent.name}', "
